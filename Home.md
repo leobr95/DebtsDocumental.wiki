@@ -206,7 +206,7 @@ Incluye tests para guardar accessToken tras login.
 
 El frontend desarrollado genera valor adicional a lo solicita en la prueba debido a una capa de temas personalizadles por medio de toggles para el ajuste de diseño y otro para el manejo de multiusos idioma separando la capa de idioma en recursos a continuación se muestra funcionamiento del Front 
 
-<img width="1343" height="1343" alt="Captura de pantalla 2025-09-03 a la(s) 9 32 04 p m" src="https://github.com/user-attachments/assets/fd7a0961-95f8-4949-87be-d462a0bb0f5b" />
+<img width="1200" height="1343" alt="Captura de pantalla 2025-09-03 a la(s) 9 32 04 p m" src="https://github.com/user-attachments/assets/fd7a0961-95f8-4949-87be-d462a0bb0f5b" />
 <img width="1200" height="1343" alt="Captura de pantalla 2025-09-03 a la(s) 9 31 40 p m" src="https://github.com/user-attachments/assets/7f3bdf81-18bf-43cc-a649-151631bcc04a" />
 <img width="1200" height="1343" alt="Captura de pantalla 2025-09-03 a la(s) 9 31 29 p m" src="https://github.com/user-attachments/assets/89c11f07-82ce-4808-b7bb-5d31ad1b9c40" />
 <img width="1200" height="1343" alt="Captura de pantalla 2025-09-03 a la(s) 9 31 16 p m" src="https://github.com/user-attachments/assets/623ac0a1-8f06-4841-8107-ec0b1296781f" />
