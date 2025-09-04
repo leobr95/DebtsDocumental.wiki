@@ -206,25 +206,25 @@ Incluye tests para guardar accessToken tras login.
 
 El frontend desarrollado genera valor adicional a lo solicita en la prueba debido a una capa de temas personalizadles por medio de toggles para el ajuste de diseño y otro para el manejo de multiusos idioma separando la capa de idioma en recursos a continuación se muestra funcionamiento del Front 
 
-<img width="1654" height="1343" alt="Captura de pantalla 2025-09-03 a la(s) 9 32 04 p m" src="https://github.com/user-attachments/assets/fd7a0961-95f8-4949-87be-d462a0bb0f5b" />
-<img width="1654" height="1343" alt="Captura de pantalla 2025-09-03 a la(s) 9 31 40 p m" src="https://github.com/user-attachments/assets/7f3bdf81-18bf-43cc-a649-151631bcc04a" />
-<img width="1654" height="1343" alt="Captura de pantalla 2025-09-03 a la(s) 9 31 29 p m" src="https://github.com/user-attachments/assets/89c11f07-82ce-4808-b7bb-5d31ad1b9c40" />
-<img width="1654" height="1343" alt="Captura de pantalla 2025-09-03 a la(s) 9 31 16 p m" src="https://github.com/user-attachments/assets/623ac0a1-8f06-4841-8107-ec0b1296781f" />
-<img width="1654" height="1343" alt="Captura de pantalla 2025-09-03 a la(s) 9 31 08 p m" src="https://github.com/user-attachments/assets/90dbec18-4f9b-4d29-84d5-83dd81abe241" />
-<img width="1654" height="1343" alt="Captura de pantalla 2025-09-03 a la(s) 9 30 56 p m" src="https://github.com/user-attachments/assets/7a1c39da-0302-4199-b6cf-d66abfe4efac" />
-<img width="1654" height="1343" alt="Captura de pantalla 2025-09-03 a la(s) 9 30 34 p m" src="https://github.com/user-attachments/assets/1a33a4fc-0dbf-47a1-bd87-89f956f8f990" />
-<img width="1654" height="1343" alt="Captura de pantalla 2025-09-03 a la(s) 9 30 18 p m" src="https://github.com/user-attachments/assets/e8c5313a-edce-4a37-b050-78bb157aab2a" />
-<img width="1654" height="1343" alt="Captura de pantalla 2025-09-03 a la(s) 9 30 07 p m" src="https://github.com/user-attachments/assets/d4bbd504-f2e7-4bef-a5bd-adc22f672947" />
-<img width="1654" height="1343" alt="Captura de pantalla 2025-09-03 a la(s) 9 29 59 p m" src="https://github.com/user-attachments/assets/366192d7-bbaa-46ec-835b-3fb0ec6fb2fa" />
-<img width="1654" height="1343" alt="Captura de pantalla 2025-09-03 a la(s) 9 29 42 p m" src="https://github.com/user-attachments/assets/e328a6fb-8b75-49ec-9461-54a2eade2827" />
-<img width="1654" height="1343" alt="Captura de pantalla 2025-09-03 a la(s) 9 29 36 p m" src="https://github.com/user-attachments/assets/73211fbf-fea6-4b78-a363-16210c1408c3" />
-<img width="1654" height="1343" alt="Captura de pantalla 2025-09-03 a la(s) 9 29 25 p m" src="https://github.com/user-attachments/assets/904d85e5-7006-4980-8433-8604f12653c9" />
-<img width="1654" height="1343" alt="Captura de pantalla 2025-09-03 a la(s) 9 29 16 p m" src="https://github.com/user-attachments/assets/f4f58856-27c8-43c3-86e2-f26f5cd4b1b0" />
-<img width="1654" height="1343" alt="Captura de pantalla 2025-09-03 a la(s) 9 29 00 p m" src="https://github.com/user-attachments/assets/ffedcef5-62ce-4877-a1c7-0c5c5a52d112" />
-<img width="1654" height="1343" alt="Captura de pantalla 2025-09-03 a la(s) 9 28 44 p m" src="https://github.com/user-attachments/assets/2e5ff387-f168-40f5-882e-7eb94081e18d" />
-<img width="1654" height="1343" alt="Captura de pantalla 2025-09-03 a la(s) 9 28 35 p m" src="https://github.com/user-attachments/assets/6e15cb57-868c-41b8-b7b0-a6347ac942b1" />
-<img width="1655" height="1343" alt="Captura de pantalla 2025-09-03 a la(s) 9 27 58 p m" src="https://github.com/user-attachments/assets/75cae873-18c4-4512-bf20-513c3ed0d857" />
-<img width="1655" height="1343" alt="Captura de pantalla 2025-09-03 a la(s) 9 27 47 p m" src="https://github.com/user-attachments/assets/3b3fbf46-eb87-4bea-8ba7-e1b565b81fcb" />
+<img width="1343" height="1343" alt="Captura de pantalla 2025-09-03 a la(s) 9 32 04 p m" src="https://github.com/user-attachments/assets/fd7a0961-95f8-4949-87be-d462a0bb0f5b" />
+<img width="1343" height="1343" alt="Captura de pantalla 2025-09-03 a la(s) 9 31 40 p m" src="https://github.com/user-attachments/assets/7f3bdf81-18bf-43cc-a649-151631bcc04a" />
+<img width="1343" height="1343" alt="Captura de pantalla 2025-09-03 a la(s) 9 31 29 p m" src="https://github.com/user-attachments/assets/89c11f07-82ce-4808-b7bb-5d31ad1b9c40" />
+<img width="1343" height="1343" alt="Captura de pantalla 2025-09-03 a la(s) 9 31 16 p m" src="https://github.com/user-attachments/assets/623ac0a1-8f06-4841-8107-ec0b1296781f" />
+<img width="1343" height="1343" alt="Captura de pantalla 2025-09-03 a la(s) 9 31 08 p m" src="https://github.com/user-attachments/assets/90dbec18-4f9b-4d29-84d5-83dd81abe241" />
+<img width="1343" height="1343" alt="Captura de pantalla 2025-09-03 a la(s) 9 30 56 p m" src="https://github.com/user-attachments/assets/7a1c39da-0302-4199-b6cf-d66abfe4efac" />
+<img width="1343" height="1343" alt="Captura de pantalla 2025-09-03 a la(s) 9 30 34 p m" src="https://github.com/user-attachments/assets/1a33a4fc-0dbf-47a1-bd87-89f956f8f990" />
+<img width="1343" height="1343" alt="Captura de pantalla 2025-09-03 a la(s) 9 30 18 p m" src="https://github.com/user-attachments/assets/e8c5313a-edce-4a37-b050-78bb157aab2a" />
+<img width="1343" height="1343" alt="Captura de pantalla 2025-09-03 a la(s) 9 30 07 p m" src="https://github.com/user-attachments/assets/d4bbd504-f2e7-4bef-a5bd-adc22f672947" />
+<img width="1343" height="1343" alt="Captura de pantalla 2025-09-03 a la(s) 9 29 59 p m" src="https://github.com/user-attachments/assets/366192d7-bbaa-46ec-835b-3fb0ec6fb2fa" />
+<img width="1343" height="1343" alt="Captura de pantalla 2025-09-03 a la(s) 9 29 42 p m" src="https://github.com/user-attachments/assets/e328a6fb-8b75-49ec-9461-54a2eade2827" />
+<img width="1343" height="1343" alt="Captura de pantalla 2025-09-03 a la(s) 9 29 36 p m" src="https://github.com/user-attachments/assets/73211fbf-fea6-4b78-a363-16210c1408c3" />
+<img width="1343" height="1343" alt="Captura de pantalla 2025-09-03 a la(s) 9 29 25 p m" src="https://github.com/user-attachments/assets/904d85e5-7006-4980-8433-8604f12653c9" />
+<img width="1343" height="1343" alt="Captura de pantalla 2025-09-03 a la(s) 9 29 16 p m" src="https://github.com/user-attachments/assets/f4f58856-27c8-43c3-86e2-f26f5cd4b1b0" />
+<img width="1343" height="1343" alt="Captura de pantalla 2025-09-03 a la(s) 9 29 00 p m" src="https://github.com/user-attachments/assets/ffedcef5-62ce-4877-a1c7-0c5c5a52d112" />
+<img width="1343" height="1343" alt="Captura de pantalla 2025-09-03 a la(s) 9 28 44 p m" src="https://github.com/user-attachments/assets/2e5ff387-f168-40f5-882e-7eb94081e18d" />
+<img width="1343" height="1343" alt="Captura de pantalla 2025-09-03 a la(s) 9 28 35 p m" src="https://github.com/user-attachments/assets/6e15cb57-868c-41b8-b7b0-a6347ac942b1" />
+<img width="1343" height="1343" alt="Captura de pantalla 2025-09-03 a la(s) 9 27 58 p m" src="https://github.com/user-attachments/assets/75cae873-18c4-4512-bf20-513c3ed0d857" />
+<img width="1343" height="1343" alt="Captura de pantalla 2025-09-03 a la(s) 9 27 47 p m" src="https://github.com/user-attachments/assets/3b3fbf46-eb87-4bea-8ba7-e1b565b81fcb" />
 
 
 ---
