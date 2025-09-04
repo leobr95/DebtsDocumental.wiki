@@ -22,9 +22,13 @@ Proyecto demo con arquitectura por capas (Domain, Application, Infrastructure, A
 ### Estructura del proyecto
 ### Microservicio de autenticación
 <img width="600" height="700" alt="screely-1756947195941" src="https://github.com/user-attachments/assets/289999a8-c793-468a-b2ab-52901d3ec7d8" />
-Microservicio de deudas
+
+### Microservicio de deudas
+
 <img width="600" height="700" alt="screely-1756947186372" src="https://github.com/user-attachments/assets/0a6d4e53-803b-493a-9e28-e0d589b59631" />
-Frontend
+
+### Frontend
+
 <img width="600" height="700" alt="screely-1756947175352" src="https://github.com/user-attachments/assets/b443507a-b1c8-421f-ab5b-8194c0b162a5" />
 
 
@@ -74,24 +78,24 @@ Requisitos: .NET 9 SDK, Node 20+, PostgreSQL 15+, Redis, PNPM/NPM.
 ---
 
 ### CONFIGURACIÓN (APPSETTINGS)
-Auth.Api/appsettings.Development.json (ejemplo)
-json
+**Auth.Api/appsettings.Development.json (ejemplo)**
+```json
 {
- \"ConnectionStrings\": {
- \"Default\": \"Host=localhost;Port=5432;Database=auth_db;Username=postgres;Password=postgres\"
+ "ConnectionStrings": {
+ "Default": "Host=localhost;Port=5432;Database=auth_db;Username=postgres;Password=postgres"
  },
- \"Jwt\": {
- \"Issuer\": \"doublev.auth\",
- \"Audience\": \"doublev.clients\",
- \"Secret\": \"<clave-secreta-larga-para-HS256>\",
- \"AccessMinutes\": 60,
- \"RefreshDays\": 7
+ "Jwt": {
+ "Issuer": "doublev.auth",
+ "Audience": "doublev.clients",
+ "Secret": "<clave-secreta-larga-para-HS256>",
+ "AccessMinutes": 60,
+ "RefreshDays": 7
  }
 }
+```
 
-
-Debts.Api/appsettings.Development.json (ejemplo)
-json
+**Debts.Api/appsettings.Development.json (ejemplo)**
+```json
 {
  \"ConnectionStrings\": {
  \"Default\": \"Host=localhost;Port=5432;Database=debts_db;Username=postgres;Password=postgres\",
@@ -112,13 +116,13 @@ json
  \"AmountMin\": 0.01
  }
 }
-
+```
 
 Frontend/.env.local
-
+```bash
 NEXT_PUBLIC_AUTH_API=http://localhost:5267
 NEXT_PUBLIC_DEBTS_API=http://localhost:5001
-
+```
 
 ---
 
