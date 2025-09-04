@@ -61,6 +61,9 @@ Requisitos: .NET 9 SDK, Node 20+, PostgreSQL 15+, Redis, PNPM/NPM.
  - cd auth && dotnet ef database update --project Auth.Infrastructure --startup-project Auth.Api
  - cd debts && dotnet ef database update --project Debts.Infrastructure --startup-project Debts.Api
 
+<img width="1601" height="1343" alt="Captura de pantalla 2025-09-03 a la(s) 9 42 50 p m" src="https://github.com/user-attachments/assets/a6d55e75-503f-46a9-851c-1b5ee41d7755" />
+
+
 2) Levantar APIs:
 - dotnet run --project Auth.Api → Swagger en http://localhost:5267/swagger
 - dotnet run --project Debts.Api → Swagger en http://localhost:5001/swagger
