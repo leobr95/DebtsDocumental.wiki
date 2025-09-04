@@ -94,31 +94,8 @@ Requisitos: .NET 9 SDK, Node 20+, PostgreSQL 15+, Redis, PNPM/NPM.
 }
 ```
 
-**Debts.Api/appsettings.Development.json (ejemplo)**
-```json
-{
- \"ConnectionStrings\": {
- \"Default\": \"Host=localhost;Port=5432;Database=debts_db;Username=postgres;Password=postgres\",
- \"Redis\": \"localhost:6379\"
- },
- \"Jwt\": {
- \"Issuer\": \"doublev.auth\",
- \"Audience\": \"doublev.clients\",
- \"Secret\": \"<misma-clave-Auth-o-clave-conocida>\"
- },
- \"Csv\": {
- \"Delimiter\": \",\",
- \"QuoteAll\": true
- },
- \"ValidationRules\": {
- \"TitleMinLength\": 3,
- \"TitleMaxLength\": 120,
- \"AmountMin\": 0.01
- }
-}
-```
 
-Frontend/.env.local
+**Frontend/.env.local**
 ```bash
 NEXT_PUBLIC_AUTH_API=http://localhost:5267
 NEXT_PUBLIC_DEBTS_API=http://localhost:5001
@@ -128,7 +105,7 @@ NEXT_PUBLIC_DEBTS_API=http://localhost:5001
 
 ### SCRIPT INICIAL BASE DE DATOS SQL SERVER (opcional) y PostgreSQL (usado)
 PostgreSQL — Auth
-sql
+```sql
 CREATE TABLE IF NOT EXISTS users (
  user_id UUID PRIMARY KEY,
  email TEXT NOT NULL UNIQUE,
@@ -138,62 +115,8 @@ CREATE TABLE IF NOT EXISTS users (
  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+```
 
-CREATE TABLE IF NOT EXISTS refresh_tokens (
- refresh_token_id BIGSERIAL PRIMARY KEY,
- user_id UUID NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
- token_hash TEXT NOT NULL,
- expires_at TIMESTAMPTZ NOT NULL,
- created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
- revoked_at TIMESTAMPTZ NULL
-);
-
-
-PostgreSQL — Debts
-sql
-CREATE TYPE debt_status AS ENUM ('Pending','Paid');
-
-CREATE TABLE IF NOT EXISTS debts (
- debt_id BIGSERIAL PRIMARY KEY,
- user_id UUID NOT NULL,
- title TEXT NOT NULL,
- description TEXT NULL,
- amount NUMERIC(12,2) NOT NULL,
- due_date TIMESTAMPTZ NOT NULL,
- status debt_status NOT NULL DEFAULT 'Pending',
- created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
- updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-
-CREATE INDEX IF NOT EXISTS idx_debts_user ON debts(user_id);
-
-
-SQL Server (referencia, si se desea portar)
-sql
-CREATE TABLE [dbo].[Users](
- [UserId] UNIQUEIDENTIFIER PRIMARY KEY,
- [Email] NVARCHAR(256) UNIQUE NOT NULL,
- [PasswordHash] NVARCHAR(MAX) NOT NULL,
- [FullName] NVARCHAR(200) NOT NULL,
- [Role] NVARCHAR(50) NOT NULL DEFAULT 'user',
- [CreatedAt] DATETIME2 NOT NULL DEFAULT SYSUTCDATETIME(),
- [UpdatedAt] DATETIME2 NOT NULL DEFAULT SYSUTCDATETIME()
-);
-
-CREATE TABLE [dbo].[Debts](
- [DebtId] BIGINT IDENTITY(1,1) PRIMARY KEY,
- [UserId] UNIQUEIDENTIFIER NOT NULL,
- [Title] NVARCHAR(120) NOT NULL,
- [Description] NVARCHAR(MAX) NULL,
- [Amount] DECIMAL(12,2) NOT NULL,
- [DueDate] DATETIME2 NOT NULL,
- [Status] INT NOT NULL DEFAULT 0, -- 0 Pending, 1 Paid
- [CreatedAt] DATETIME2 NOT NULL DEFAULT SYSUTCDATETIME(),
- [UpdatedAt] DATETIME2 NOT NULL DEFAULT SYSUTCDATETIME()
-);
-
-
----
 
 ### API REFERENCE (SWAGGER)
 Auth API
@@ -201,7 +124,12 @@ Auth API
 - POST /api/Auth/login → Autentica + emite tokens
 - GET /api/Auth/me → Perfil del usuario (JWT)
 
-Debts API
+<img width="1523" height="1427" alt="Captura de pantalla 2025-09-03 a la(s) 8 32 30 p m" src="https://github.com/user-attachments/assets/5a45ce6a-557d-41c9-860a-e769bfd9ab4c" />
+<img width="1523" height="557" alt="Captura de pantalla 2025-09-03 a la(s) 8 31 08 p m" src="https://github.com/user-attachments/assets/b2815314-2573-4983-8e7c-fc823aadd61f" />
+<img width="1523" height="1020" alt="Captura de pantalla 2025-09-03 a la(s) 8 30 49 p m" src="https://github.com/user-attachments/assets/71e0b6de-8337-4396-9169-5fef788d33d2" />
+
+
+**Debts API**
 - GET /api/Debts/user/{userId}?status=(0|1) → Lista deudas por usuario
 - GET /api/Debts/{id} → Detalle
 - POST /api/Debts → Crear deuda
@@ -211,58 +139,22 @@ Debts API
 - GET /api/Debts/summary/{userId} → Totales (paid/pending)
 - GET /api/Debts/export/{userId}?format=csv|json&status= → Exportación
 
-Swagger activo:
+<img width="1523" height="1072" alt="Captura de pantalla 2025-09-03 a la(s) 8 51 45 p m" src="https://github.com/user-attachments/assets/5524f8d8-df71-496f-9e61-54e2a461bb72" />
+<img width="1523" height="887" alt="Captura de pantalla 2025-09-03 a la(s) 8 51 22 p m" src="https://github.com/user-attachments/assets/8cacbdb1-8e51-4285-9a0b-0bd302ad3cec" />
+<img width="1523" height="1092" alt="Captura de pantalla 2025-09-03 a la(s) 8 51 06 p m" src="https://github.com/user-attachments/assets/e8b3c346-7fcc-4049-b007-b973124defcb" />
+<img width="1523" height="1052" alt="Captura de pantalla 2025-09-03 a la(s) 8 50 43 p m" src="https://github.com/user-attachments/assets/82c43204-c687-43f2-a0e1-637c859c98dc" />
+<img width="1523" height="882" alt="Captura de pantalla 2025-09-03 a la(s) 8 50 27 p m" src="https://github.com/user-attachments/assets/0ce0dc65-82a6-45aa-b768-198a9693acd3" />
+<img width="1523" height="1357" alt="Captura de pantalla 2025-09-03 a la(s) 8 50 10 p m" src="https://github.com/user-attachments/assets/49786f6d-63b5-46d1-bbb5-44b2d4f73e39" />
+<img width="1523" height="1157" alt="Captura de pantalla 2025-09-03 a la(s) 8 49 42 p m" src="https://github.com/user-attachments/assets/0fc0e445-afce-48f4-b578-8630f7bf8d17" />
+<img width="1523" height="1295" alt="Captura de pantalla 2025-09-03 a la(s) 8 49 22 p m" src="https://github.com/user-attachments/assets/1f99d52f-70fd-4d30-b219-6ae29cabd85b" />
+
+
+**Swagger activo:**
 - Auth: http://localhost:5267/swagger
 - Debts: http://localhost:5001/swagger
 
 ---
 
-### Respuestas exitosas
-Auth → /login (200)
-json
-{
- \"accessToken\": \"<jwt>\",
- \"expiresAt\": \"2025-09-03T13:42:47Z\",
- \"refreshToken\": \"<token>\",
- \"refreshExpiresAt\": \"2025-09-10T13:12:47Z\",
- \"user\": { \"userId\": \"...\", \"email\":\"user@example.com\", \"fullName\":\"User\", \"role\":\"user\" }
-}
-
-
-Debts → /Debts (201)
-json
-{ \"id\": 123 }
-
-
-Debts → /Debts/summary/{userId} (200)
-json
-{ \"userId\":\"...\", \"totalPaid\":1200.00, \"pendingBalance\":800.00 }
-
-
-Debts → /Debts/export/{userId}?format=csv (200 text/csv)
-
-Id,UserId,Title,Description,Amount,DueDate,Status
-123,7e61...,Credit Card,May statement,0.00,2025-10-01T00:00:00Z,Paid
-
-
----
-
-### Modelo de validación (configurable)
-Reglas (ejemplo en Debts.Api:ValidationRules):
-- TitleMinLength: mínimo de caracteres del título (p.ej. 3)
-- TitleMaxLength: máximo del título (p.ej. 120)
-- AmountMin: monto mínimo (> 0)
-Mensajes legibles en 400 con lista errors[].
-
-#### ValidationOptions (vía appsettings):
-json
-{
- \"ValidationRules\": {
- \"TitleMinLength\": 3,
- \"TitleMaxLength\": 120,
- \"AmountMin\": 0.01
- }
-}
 
 
 #### Códigos de error típicos (localizados)
@@ -296,6 +188,8 @@ Colección unificada con carpetas Auth y Debts, variables:
 - {{accessToken}}, {{userId}}
 Incluye tests para guardar accessToken tras login.
 
+[Auth + Debts APIs (Local).postman_collection.json](https://github.com/user-attachments/files/22129598/Auth.%2B.Debts.APIs.Local.postman_collection.json)
+
 ---
 
 ### Tests (NUnit)
@@ -308,9 +202,15 @@ Incluye tests para guardar accessToken tras login.
 ### Cambiar proveedor de datos
 - Debts/Auth: EF Core con PostgreSQL. Para desarrollo rápido se puede usar UseInMemoryDatabase en Infrastructure.DI (sólo pruebas locales). Redis opcional deshabilitable por configuración.
 
----
+### Frontend
 
-## Apéndice — Decisiones de Arquitectura (resumen)
+El frontend desarrollado genera valor adicional a lo solicita en la prueba debido a una capa de temas personalizadles por medio de toggles para el ajuste de diseño y otro para el manejo de multiusos idioma separando la capa de idioma en recursos a continuación se muestra funcionamiento del Front 
+
+
+---
+## Fase 2
+
+##  Decisiones de Arquitectura (resumen)
 Microservicios: separar Auth y Debts. Comunicación vía JWT (stateless). Posible mensajería (eventos de usuario creado/actualizado) si creciera.
 
 Optimización en la nube (AWS):
@@ -320,10 +220,9 @@ Optimización en la nube (AWS):
 - Balanceo: ALB delante de servicios; CloudFront para Frontend static + SSR en Amplify o ECS
 
 Buenas prácticas de seguridad (3 ejemplos):
-- Backend: validar inputs, usar JWT de corta duración + refresh, HTTPS estricto, Secrets en AWS Secrets Manager
-- Frontend: no almacenar refresh en localStorage; usar Authorization: Bearer y sanitizar HTML; CSP
-- Infra: mínimo privilegio IAM, WAF/Shield, rotación de claves y backup cifrado
-
+- Backend: validar inputs, usar JWT de corta duración, HTTPS estricto, Secrets en AWS Secrets Manager
+- Frontend: no almacenar refresh en localStorage; usar Authorization: Bearer y sanitizar HTML
+- Separar la capa de seguridad, usando .env para seguridad tener la capa de datos en una capa de seguridad mas robusta, o con servicios de nube como keyvault de azure para manejo de secretos
 PostgreSQL vs NoSQL:
 - PostgreSQL: transacciones y relaciones (Auth, Debts, reportes)
 - NoSQL: catálogos muy flexibles o eventos de auditoría (alta escritura) → DynamoDB/Mongo
