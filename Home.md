@@ -20,51 +20,13 @@ Proyecto demo con arquitectura por capas (Domain, Application, Infrastructure, A
 ---
 
 ### Estructura del proyecto
+### Microservicio de autenticación
+<img width="600" height="700" alt="screely-1756947195941" src="https://github.com/user-attachments/assets/289999a8-c793-468a-b2ab-52901d3ec7d8" />
+Microservicio de deudas
+<img width="600" height="700" alt="screely-1756947186372" src="https://github.com/user-attachments/assets/0a6d4e53-803b-493a-9e28-e0d589b59631" />
+Frontend
+<img width="600" height="700" alt="screely-1756947175352" src="https://github.com/user-attachments/assets/b443507a-b1c8-421f-ab5b-8194c0b162a5" />
 
-├─ auth/
-
-│ ├─ Auth.Api/
-
-│ ├─ Auth.Application/
-
-│ ├─ Auth.Domain/
-
-│ ├─ Auth.Infrastructure/
-
-│ └─ Auth.Tests/
-
-
-
-
-├─ debts/
-
-│ ├─ Debts.Api/
-
-│ ├─ Debts.Application/
-
-│ ├─ Debts.Domain/
-
-│ ├─ Debts.Infrastructure/
-
-│ └─ Debts.Tests/
-
-
-└─ frontend/
-
- ├─ src/
-
- │ ├─ app/
-
- │ ├─ components/
-
- │ ├─ lib/ (api.ts, i18n, theme)
-
- │ └─ store/ (zustand auth)
-
- └─ public/
-
-
----
 
 ### Puntos a resaltar
 - Clean Architecture (capas y contratos claros)
