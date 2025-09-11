@@ -3,6 +3,76 @@
 ---
 
 ### ENTREGABLES
+Repositorios
+1) Wiki del proyecto (documentación técnica y funcional)
+URL: [https://github.com/leobr95/DebtsDocumental/wiki#postman-collection](https://github.com/leobr95/DebtsDocumental/wiki?utm_source=chatgpt.com#postman-collection)
+Qué contiene:
+Visión general de la solución (arquitectura, decisiones técnicas, trade-offs).
+Guías de despliegue local y configuración.
+Referencia de endpoints (Auth y Debts) con ejemplos.
+Internacionalización (ES/EN), validaciones y manejo de errores.
+Postman Collection lista para importar (enlace directo dentro de la wiki).
+Notas de pruebas (unitarias) y cobertura.
+Consideraciones de escalabilidad y paso a microservicios.
+2) Repositorio documental (README y requisitos)
+URL: [https://github.com/leobr95/DebtsDocumental](https://github.com/leobr95/DebtsDocumental?utm_source=chatgpt.com)
+Qué contiene:
+README con requisitos previos y Quickstart para levantar el entorno.
+Variables de entorno y configuraciones mínimas por servicio.
+Estructura de carpetas y convenciones de código.
+Scripts/consultas auxiliares y enlaces a la Wiki.
+3) Microservicio de Autenticación (Auth API)
+URL: [https://github.com/leobr95/AuthApi](https://github.com/leobr95/AuthApi?utm_source=chatgpt.com)
+Qué contiene:
+API .NET con JWT (registro, login, perfil /me).
+Persistencia en PostgreSQL (usuarios y refresh tokens – si corresponde).
+EF Core Migrations, Swagger/OpenAPI y DTOs tipados.
+Validaciones, respuestas estandarizadas y ejemplos en Swagger.
+Tests unitarios de capa de aplicación/controlador (cuando aplica).
+Endpoints clave:
+POST /api/Auth/register
+POST /api/Auth/login
+GET /api/Auth/me (autenticado)
+Variables mínimas (ejemplo): Jwt:Secret, Jwt:Issuer, Jwt:Audience, ConnectionStrings:Default
+4) Microservicio de Deudas (Debts API)
+URL: [https://github.com/leobr95/DebtsApi](https://github.com/leobr95/DebtsApi?utm_source=chatgpt.com)
+Qué contiene:
+API .NET para CRUD de deudas, pago de deuda, exportación CSV/JSON y agregaciones.
+Persistencia en PostgreSQL y caché en Redis (opcional/configurable).
+EF Core Migrations, Swagger/OpenAPI, CSV Helper.
+Validaciones configurables, respuestas homogéneas y ejemplos.
+Tests unitarios de servicios/controladores (cuando aplica).
+Endpoints clave:
+GET /api/Debts/user/{userId}?status=…
+GET /api/Debts/{id}
+POST /api/Debts
+PUT /api/Debts/{id}
+DELETE /api/Debts/{id}
+POST /api/Debts/{id}/pay
+GET /api/Debts/summary/{userId}
+GET /api/Debts/export/{userId}?format=csv|json
+Variables mínimas (ejemplo): ConnectionStrings:Default, Redis (si se habilita cache), y configuración de CORS.
+5) Frontend (Next.js / React)
+URL: [https://github.com/leobr95/debtsweb](https://github.com/leobr95/debtsweb?utm_source=chatgpt.com)
+Qué contiene:
+Pantallas: Login/Registro, listado con filtros/ordenamiento, formulario de creación, detalle y pago de deuda.
+Consumo de APIs de Auth y Debts con manejo de token (Bearer).
+Internacionalización ES/EN, cambio de tema (claro/oscuro), estilo neumorfismo suave (CSS puro).
+Componentes reutilizables, estado con zustand, guard de rutas y ejemplos de UI.
+Variables mínimas (.env.local):
+NEXT_PUBLIC_AUTH_BASE_URL=http://localhost:5267
+NEXT_PUBLIC_DEBTS_BASE_URL=http://localhost:5001
+Probar con Postman
+Importar la colección desde la Wiki: [https://github.com/leobr95/DebtsDocumental/wiki#postman-collection](https://github.com/leobr95/DebtsDocumental/wiki?utm_source=chatgpt.com#postman-collection)
+Variables por defecto: baseUrl de cada API, userEmail, userPassword.
+Flujo:
+Auth / login → copia accessToken.
+Debts / ... con header Authorization: Bearer {{accessToken}}.
+Usuario de prueba sugerido (si desean validar rápido):
+email:    br.david@outloo.com
+password: 123469
+nombre:   Leonardo Burbano
+
 - Código fuente de tres proyectos:
  1) Auth API (.NET 9, PostgreSQL, JWT)
  2) Debts API (.NET 9, PostgreSQL, Redis Cache, CSV export)
